@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- ✅ EL PERMISO VA AQUÍ (Afuera y antes de application) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,6 +15,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.App_CachimboYa"
         tools:targetApi="31">
+
+        <activity
+            android:name=".ChatbotActivity"
+            android:exported="false" />
         <activity
             android:name=".simulacrounaj_resultado"
             android:exported="false" />
@@ -72,6 +79,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- ❌ SE ELIMINÓ DE AQUÍ ABAJO -->
+
     </application>
 
 </manifest>

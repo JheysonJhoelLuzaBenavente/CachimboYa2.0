@@ -1,6 +1,15 @@
+import java.util.Properties // 1. Importante: Necesario para leer el archivo properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
+}
+
+// 2. Lógica para leer el archivo local.properties
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
 }
 
 android {
@@ -15,6 +24,15 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // 3. Inyectar la API Key como una variable dentro de la clase BuildConfig
+        val apiKey = localProperties.getProperty("GEMINI_API_KEY") ?: ""
+        buildConfigField("String", "GEMINI_API_KEY", "\"$apiKey\"")
+    }
+
+    // 4. Habilitar la generación del archivo BuildConfig
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
@@ -36,7 +54,7 @@ android {
 }
 
 dependencies {
-
+    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -46,4 +64,5 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation("com.google.android.gms:play-services-auth:20.0.0")
+    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
 }

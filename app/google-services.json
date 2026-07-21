@@ -2,7 +2,7 @@
   "project_info": {
     "project_number": "212401544481",
     "project_id": "cachimboya-61f29",
-    "storage_bucket": "cachimboya-61f29.appspot.com"
+    "storage_bucket": "cachimboya-61f29.firebasestorage.app"
   },
   "client": [
     {
@@ -13,6 +13,22 @@
         }
       },
       "oauth_client": [
+        {
+          "client_id": "212401544481-53dlbfotpfjhsec3j7l6ofqem0eeus31.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jjengineers.app_cachimboya",
+            "certificate_hash": "fbf456f7e50adb2244d30f2f6624a5863efce4aa"
+          }
+        },
+        {
+          "client_id": "212401544481-aibkff90na9o65ie0fp4fvpp6qahn0mv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jjengineers.app_cachimboya",
+            "certificate_hash": "150b0d23f462a0939c68526dc8a0679f8a10ec74"
+          }
+        },
         {
           "client_id": "212401544481-vf4gbd89ufjch569ij85blofim3c1un2.apps.googleusercontent.com",
           "client_type": 3
