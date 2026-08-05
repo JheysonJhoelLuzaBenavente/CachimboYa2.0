@@ -30,7 +30,7 @@ class ChatbotBottomSheet : BottomSheetDialogFragment() {
         // 2. Inicializamos Gemini con el System Instruction de Cachimbo Ya!
         generativeModel = GenerativeModel(
             modelName = "gemini-3.5-flash",
-            apiKey = "API_KEY_AQUI",
+            apiKey = "AQ.Ab8RN6IYuXNbxAnwfv7Gnkwx6qrmPFAmSBzY5v1c62WfLVLZQw",
             systemInstruction = content {
                 text(
                     "Eres el tutor virtual oficial y exclusivo de la aplicación Cachimbo Ya!. " +

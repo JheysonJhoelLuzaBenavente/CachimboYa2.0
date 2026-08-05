@@ -16,71 +16,36 @@
         android:theme="@style/Theme.App_CachimboYa"
         tools:targetApi="31">
 
-        <activity
-            android:name=".ChatbotActivity"
-            android:exported="false" />
-        <activity
-            android:name=".simulacrounaj_resultado"
-            android:exported="false" />
-        <activity
-            android:name=".simulacrounaj_preguntas"
-            android:exported="false" />
-        <activity
-            android:name=".simulacrounaj_inicio"
-            android:exported="false" />
-        <activity
-            android:name=".simulacrounap_resultado"
-            android:exported="false" />
-        <activity
-            android:name=".simulacrounap_preguntas"
-            android:exported="false" />
-        <activity
-            android:name=".simulacrounap_inicio"
-            android:exported="false" />
-        <activity
-            android:name=".simulacrounap_start"
-            android:exported="false" />
-        <activity
-            android:name=".simulacrosunap_start"
-            android:exported="false" />
-        <activity
-            android:name=".simulacrounap"
-            android:exported="false" />
-        <activity
-            android:name=".areasdeestudio"
-            android:exported="false" />
-        <activity
-            android:name=".tipsdeestudio"
-            android:exported="false" />
-        <activity
-            android:name=".biblioteca_libros"
-            android:exported="false" />
-        <activity
-            android:name=".biblioteca_examenes"
-            android:exported="false" />
-        <activity
-            android:name=".biblioteca_cursos"
-            android:exported="false" />
-        <activity
-            android:name=".simulacrosdeadmision"
-            android:exported="false" />
-        <activity
-            android:name=".menuprincipal"
-            android:exported="false" />
-        <activity
-            android:name=".registrarse"
-            android:exported="false" />
+        <activity android:name=".simulacrounap_areas" android:exported="false" />
+        <activity android:name=".ChatbotActivity" android:exported="false" />
+        <activity android:name=".simulacrounaj_resultado" android:exported="false" />
+        <activity android:name=".simulacrounaj_preguntas" android:exported="false" />
+        <activity android:name=".simulacrounaj_inicio" android:exported="false" />
+        <activity android:name=".simulacrounap_resultado" android:exported="false" />
+        <activity android:name=".simulacrounap_preguntas" android:exported="false" />
+        <activity android:name=".simulacrounap_inicio" android:exported="false" />
+        <activity android:name=".simulacrounap_start" android:exported="false" />
+        <activity android:name=".simulacrosunap_start" android:exported="false" />
+        <activity android:name=".simulacrounap" android:exported="false" />
+        <activity android:name=".areasdeestudio" android:exported="false" />
+        <activity android:name=".tipsdeestudio" android:exported="false" />
+        <activity android:name=".biblioteca_libros" android:exported="false" />
+        <activity android:name=".biblioteca_examenes" android:exported="false" />
+        <activity android:name=".biblioteca_cursos" android:exported="false" />
+        <activity android:name=".simulacrosdeadmision" android:exported="false" />
+        <activity android:name=".menuprincipal" android:exported="false" />
+        <activity android:name=".registrarse" android:exported="false" />
+        <activity android:name=".simulacrounaj_areas" android:exported="false" />
+
+        <!-- ✅ MainActivity ahora envuelve correctamente el intent-filter -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- ❌ SE ELIMINÓ DE AQUÍ ABAJO -->
 
     </application>
 

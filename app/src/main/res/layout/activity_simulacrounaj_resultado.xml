@@ -21,8 +21,8 @@
             android:textStyle="bold"
             android:textColor="@android:color/white"
             android:textAlignment="center"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="24dp"/>
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="20dp"/>
 
         <!-- TARJETA 1: Resumen Global -->
         <androidx.cardview.widget.CardView
@@ -31,7 +31,7 @@
             app:cardCornerRadius="16dp"
             app:cardElevation="8dp"
             app:cardBackgroundColor="#FFFFFF"
-            android:layout_marginBottom="20dp">
+            android:layout_marginBottom="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -54,7 +54,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0.00"
-                    android:textSize="56sp"
+                    android:textSize="50sp"
                     android:textStyle="bold"
                     android:textColor="#020073"/>
 
@@ -72,6 +72,7 @@
                         android:text="✔️ 0"
                         android:textColor="#4CAF50"
                         android:layout_marginEnd="16dp"
+                        android:textSize="16sp"
                         android:textStyle="bold"/>
 
                     <TextView
@@ -80,11 +81,24 @@
                         android:layout_height="wrap_content"
                         android:text="❌ 0"
                         android:textColor="#F44336"
+                        android:textSize="16sp"
                         android:textStyle="bold"/>
                 </LinearLayout>
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
+        <!-- Recomendación rápida -->
+        <TextView
+            android:id="@+id/tvRecomendacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="..."
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="italic"
+            android:layout_marginBottom="16dp"
+            android:textAlignment="center"/>
 
         <!-- TARJETA 2: Desglose por Áreas -->
         <androidx.cardview.widget.CardView
@@ -93,7 +107,7 @@
             app:cardCornerRadius="16dp"
             app:cardElevation="8dp"
             app:cardBackgroundColor="#FFFFFF"
-            android:layout_marginBottom="32dp">
+            android:layout_marginBottom="20dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -134,12 +148,13 @@
                         android:progress="0"/>
                     <TextView
                         android:id="@+id/tvPorcentajeMate"
-                        android:layout_width="wrap_content"
+                        android:layout_width="40dp"
                         android:layout_height="wrap_content"
                         android:text="0%"
                         android:textSize="14sp"
                         android:textColor="#333333"
-                        android:layout_marginStart="12dp"/>
+                        android:textAlignment="viewEnd"
+                        android:layout_marginStart="8dp"/>
                 </LinearLayout>
 
                 <!-- Razonamiento Verbal -->
@@ -166,12 +181,13 @@
                         android:progress="0"/>
                     <TextView
                         android:id="@+id/tvPorcentajeVerbal"
-                        android:layout_width="wrap_content"
+                        android:layout_width="40dp"
                         android:layout_height="wrap_content"
                         android:text="0%"
                         android:textSize="14sp"
                         android:textColor="#333333"
-                        android:layout_marginStart="12dp"/>
+                        android:textAlignment="viewEnd"
+                        android:layout_marginStart="8dp"/>
                 </LinearLayout>
 
                 <!-- Conocimientos -->
@@ -197,27 +213,39 @@
                         android:progress="0"/>
                     <TextView
                         android:id="@+id/tvPorcentajeConocimientos"
-                        android:layout_width="wrap_content"
+                        android:layout_width="40dp"
                         android:layout_height="wrap_content"
                         android:text="0%"
                         android:textSize="14sp"
                         android:textColor="#333333"
-                        android:layout_marginStart="12dp"/>
+                        android:textAlignment="viewEnd"
+                        android:layout_marginStart="8dp"/>
                 </LinearLayout>
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- SECCIÓN 3: Dashboard Analítico -->
         <TextView
-            android:id="@+id/tvRecomendacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:text="..."
+            android:text="REPORTE DETALLADO"
             android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="italic"
-            android:layout_marginBottom="24dp"/>
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvReporteDetallado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calculando reporte..."
+            android:textColor="#FFFFFF"
+            android:background="#1A237E"
+            android:padding="16dp"
+            android:layout_marginBottom="24dp"
+            android:lineSpacingExtra="6dp"
+            android:textSize="14sp"/>
 
         <Button
             android:id="@+id/btnVolver"

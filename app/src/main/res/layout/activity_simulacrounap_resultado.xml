@@ -1,233 +1,204 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#020073"
-    tools:context=".simulacrounap_resultado">
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:orientation="vertical">
 
+        <!-- Título -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Reporte UNA"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="@android:color/white"
+            android:text="RESULTADOS DEL SIMULACRO"
             android:textAlignment="center"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="24dp"/>
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
 
-        <!-- TARJETA 1: Resumen Global -->
-        <androidx.cardview.widget.CardView
+        <!-- Tarjeta de Puntaje Total -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="8dp"
-            app:cardBackgroundColor="#FFFFFF"
-            android:layout_marginBottom="20dp">
+            android:background="#1A237E"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="PUNTAJE UNA (Sobre 3000)"
+                android:textColor="#FFFFFF"
+                android:textAlignment="center"/>
+
+            <TextView
+                android:id="@+id/tvPuntajeTotal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:textColor="#FFC107"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:textAlignment="center"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:padding="24dp">
-
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:layout_marginTop="8dp">
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvCorrectas"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="PUNTAJE OBTENIDO"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:textColor="#888888"
-                    android:letterSpacing="0.1"/>
-
+                    android:text="✔️ 0"
+                    android:textColor="#4CAF50"
+                    android:textAlignment="center"
+                    android:textSize="14sp"/>
                 <TextView
-                    android:id="@+id/tvPuntajeTotal"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvIncorrectas"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="0.00"
-                    android:textSize="56sp"
-                    android:textStyle="bold"
-                    android:textColor="#020073"/>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center"
-                    android:layout_marginTop="10dp">
-
-                    <TextView
-                        android:id="@+id/tvCorrectas"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="✔️ 0"
-                        android:textColor="#4CAF50"
-                        android:layout_marginEnd="16dp"
-                        android:textStyle="bold"/>
-
-                    <TextView
-                        android:id="@+id/tvIncorrectas"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="❌ 0"
-                        android:textColor="#F44336"
-                        android:textStyle="bold"/>
-                </LinearLayout>
-
+                    android:text="❌ 0"
+                    android:textColor="#F44336"
+                    android:textAlignment="center"
+                    android:textSize="14sp"/>
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </LinearLayout>
 
-        <!-- TARJETA 2: Desglose por Áreas -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="8dp"
-            app:cardBackgroundColor="#FFFFFF"
-            android:layout_marginBottom="32dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Análisis por Áreas"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:textColor="#333333"
-                    android:layout_marginBottom="16dp"/>
-
-                <!-- Razonamiento Matemático -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Razonamiento Matemático"
-                    android:textSize="14sp"
-                    android:textColor="#555555"
-                    android:textStyle="bold"/>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="12dp">
-                    <ProgressBar
-                        android:id="@+id/pbMate"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="0dp"
-                        android:layout_height="12dp"
-                        android:layout_weight="1"
-                        android:max="100"
-                        android:progress="0"/>
-                    <TextView
-                        android:id="@+id/tvPorcentajeMate"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0%"
-                        android:textSize="14sp"
-                        android:textColor="#333333"
-                        android:layout_marginStart="12dp"/>
-                </LinearLayout>
-
-                <!-- Razonamiento Verbal -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Razonamiento Verbal"
-                    android:textSize="14sp"
-                    android:textColor="#555555"
-                    android:textStyle="bold"/>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="12dp">
-                    <ProgressBar
-                        android:id="@+id/pbVerbal"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="0dp"
-                        android:layout_height="12dp"
-                        android:layout_weight="1"
-                        android:max="100"
-                        android:progress="0"/>
-                    <TextView
-                        android:id="@+id/tvPorcentajeVerbal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0%"
-                        android:textSize="14sp"
-                        android:textColor="#333333"
-                        android:layout_marginStart="12dp"/>
-                </LinearLayout>
-
-                <!-- Conocimientos -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Conocimientos"
-                    android:textSize="14sp"
-                    android:textColor="#555555"
-                    android:textStyle="bold"/>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
-                    <ProgressBar
-                        android:id="@+id/pbConocimientos"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="0dp"
-                        android:layout_height="12dp"
-                        android:layout_weight="1"
-                        android:max="100"
-                        android:progress="0"/>
-                    <TextView
-                        android:id="@+id/tvPorcentajeConocimientos"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0%"
-                        android:textSize="14sp"
-                        android:textColor="#333333"
-                        android:layout_marginStart="12dp"/>
-                </LinearLayout>
-
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
+        <!-- Recomendación principal -->
         <TextView
             android:id="@+id/tvRecomendacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:text="..."
+            android:text="Recomendación rápida..."
             android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="italic"
-            android:layout_marginBottom="24dp"/>
+            android:textSize="16sp"
+            android:layout_marginBottom="24dp"
+            android:textStyle="italic"/>
 
+        <!-- Sección de Barras de Progreso -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="DESEMPEÑO POR ÁREAS"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:text="Matemática:"
+                android:textColor="#FFFFFF"/>
+            <ProgressBar
+                android:id="@+id/pbMate"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:max="100"
+                android:layout_marginEnd="8dp"/>
+            <TextView
+                android:id="@+id/tvPorcentajeMate"
+                android:layout_width="40dp"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textColor="#FFFFFF"
+                android:textAlignment="viewEnd"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:text="Verbal:"
+                android:textColor="#FFFFFF"/>
+            <ProgressBar
+                android:id="@+id/pbVerbal"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:max="100"
+                android:layout_marginEnd="8dp"/>
+            <TextView
+                android:id="@+id/tvPorcentajeVerbal"
+                android:layout_width="40dp"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textColor="#FFFFFF"
+                android:textAlignment="viewEnd"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp">
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:text="Conocim.:"
+                android:textColor="#FFFFFF"/>
+            <ProgressBar
+                android:id="@+id/pbConocimientos"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:max="100"
+                android:layout_marginEnd="8dp"/>
+            <TextView
+                android:id="@+id/tvPorcentajeConocimientos"
+                android:layout_width="40dp"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textColor="#FFFFFF"
+                android:textAlignment="viewEnd"/>
+        </LinearLayout>
+
+        <!-- Dashboard Analítico -->
+        <TextView
+            android:id="@+id/tvReporteDetallado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calculando reporte..."
+            android:textColor="#FFFFFF"
+            android:background="#1A237E"
+            android:padding="16dp"
+            android:layout_marginBottom="24dp"
+            android:lineSpacingExtra="4dp"/>
+
+        <!-- Botón de Salida -->
         <Button
             android:id="@+id/btnVolver"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="VOLVER AL MENÚ"
-            android:textSize="16sp"
+            android:layout_height="56dp"
+            android:text="Finalizar y Volver"
+            android:textColor="#FFFFFF"
             android:textStyle="bold"
-            android:backgroundTint="#FF9800"
-            android:textColor="@android:color/white" />
+            android:layout_marginBottom="16dp"/>
 
     </LinearLayout>
 </ScrollView>
